@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia CapCut — Edição Cinematográfica</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+:root {
+  --bg:     #080808;
+  --bg2:    #0f0f0f;
+  --bg3:    #161616;
+  --card:   #111111;
+  --border: rgba(255,255,255,0.07);
+  --gold:   #e8c547;
+  --orange: #ff6b35;
+  --teal:   #4ecdc4;
+  --text:   #f0f0f0;
+  --muted:  #888;
+  --r:      16px;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 999;
+  height: 60px;
+  background: rgba(8,8,8,0.97);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  gap: 12px;
+}
+.nav-logo {
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: var(--gold);
+  white-space: nowrap;
+}
+.nav-logo span { color: var(--text); }
+.nav-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 7px 14px;
+  flex: 1;
+  max-width: 280px;
+}
+.nav-search input {
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-size: 13px;
+  width: 100%;
+  font-family: Arial, sans-serif;
+}
+.nav-search input::placeholder { color: var(--muted); }
+
+/* PROGRESS */
+.prog-wrap {
+  position: fixed;
+  top: 60px; left: 0; right: 0;
+  height: 3px;
+  background: var(--bg3);
+  z-index: 998;
+}
+#prog {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--gold), var(--orange));
+  transition: width 0.1s;
+}
+
+/* HERO */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 24px 60px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-glow {
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232,197,71,0.08) 0%, transparent 70%);
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  pointer-events: none;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(232,197,71,0.1);
+  border: 1px solid rgba(232,197,71,0.3);
+  border-radius: 100px;
+  padding: 6px 16px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 32px;
+}
+.badge-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  animation: pulseDot 2s infinite;
+}
+@keyframes pulseDot {
+  0%,100% { opacity:1; transform:scale(1); }
+  50%      { opacity:0.4; transform:scale(0.6); }
+}
+.hero-title {
+  font-size: clamp(36px,9vw,80px);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -1px;
+  margin-bottom: 22px;
+}
+.hero-title .g {
+  background: linear-gradient(90deg,var(--gold),var(--orange));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-sub {
+  color: var(--muted);
+  font-size: 16px;
+  max-width: 440px;
+  margin-bottom: 44px;
+  line-height: 1.6;
+}
+.btn-start {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(135deg,var(--gold),var(--orange));
+  color: #000;
+  font-size: 16px;
+  font-weight: 900;
+  font-family: Arial, sans-serif;
+  letter-spacing: 1px;
+  padding: 18px 42px;
+  border-radius: 100px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 8px 32px rgba(232,197,71,0.35);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.btn-start:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 48px rgba(232,197,71,0.5);
+}
+.btn-start:active { transform: scale(0.96); }
+.hero-stats {
+  display: flex;
+  gap: 48px;
+  margin-top: 56px;
+}
+.stat-num {
+  font-size: 34px;
+  font-weight: 900;
+  color: var(--gold);
+  line-height: 1;
+}
+.stat-label {
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* MAIN */
+#main {
+  padding: 80px 20px 100px;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.sec-eyebrow {
+  text-align: center;
+  font-size: 11px;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+}
+.sec-title {
+  text-align: center;
+  font-size: clamp(28px,7vw,50px);
+  font-weight: 900;
+  line-height: 1.05;
+  margin-bottom: 48px;
+}
+.sec-title span {
+  background: linear-gradient(90deg,var(--gold),var(--orange));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* CARDS */
+.grid { display: flex; flex-direction: column; gap: 12px; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  overflow: hidden;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.card.open {
+  border-color: rgba(232,197,71,0.35);
+  box-shadow: 0 0 40px rgba(232,197,71,0.12);
+}
+.card-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  transition: background 0.2s;
+}
+.card-btn:hover { background: rgba(255,255,255,0.02); }
+.card-num {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 1px;
+  min-width: 22px;
+}
+.card-icon {
+  width: 42px; height: 42px;
+  border-radius: 10px;
+  background: rgba(232,197,71,0.07);
+  border: 1px solid rgba(232,197,71,0.1);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+  transition: background 0.3s;
+}
+.card.open .card-icon {
+  background: rgba(232,197,71,0.15);
+  border-color: rgba(232,197,71,0.3);
+}
+.card-info { flex: 1; }
+.card-title { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
+.card-desc  { font-size: 12px; color: var(--muted); }
+.chevron {
+  color: var(--muted);
+  font-size: 12px;
+  transition: transform 0.3s, color 0.3s;
+  flex-shrink: 0;
+}
+.card.open .chevron { transform: rotate(180deg); color: var(--gold); }
+
+/* ACCORDION BODY */
+.card-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.45s ease;
+}
+.card-inner {
+  padding: 0 20px 28px;
+  border-top: 1px solid var(--border);
+}
+.intro-text {
+  color: var(--muted);
+  font-size: 14px;
+  padding: 18px 0 22px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 22px;
+}
+
+/* STEPS */
+.steps { display: flex; flex-direction: column; gap: 12px; margin-bottom: 22px; }
+.step {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 15px;
+  background: var(--bg2);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+.step-n {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg,var(--gold),var(--orange));
+  color: #000;
+  font-size: 14px;
+  font-weight: 900;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.step-title { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+.step-text  { font-size: 13px; color: var(--muted); line-height: 1.55; }
+.step-text strong { color: var(--text); }
+
+/* VALUES */
+.vals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 15px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin: 14px 0;
+}
+.val-tag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 5px 12px;
+  font-size: 12px;
+}
+.val-name { color: var(--muted); }
+.val-num  { font-weight: 900; color: var(--gold); font-size: 14px; }
+
+/* BOXES */
+.boxes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+@media (max-width: 500px) { .boxes { grid-template-columns: 1fr; } }
+.box {
+  padding: 15px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.box strong {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.box-tip { background: rgba(232,197,71,0.07); border: 1px solid rgba(232,197,71,0.2); }
+.box-tip strong { color: var(--gold); }
+.box-err { background: rgba(255,107,53,0.07); border: 1px solid rgba(255,107,53,0.2); }
+.box-err strong { color: var(--orange); }
+.box-ok  { background: rgba(78,205,196,0.07); border: 1px solid rgba(78,205,196,0.2); grid-column: 1/-1; }
+.box-ok strong { color: var(--teal); }
+
+/* SEM RESULTADOS */
+.no-res { display: none; text-align: center; padding: 60px 20px; color: var(--muted); }
+.no-res.show { display: block; }
+.no-res .icon { font-size: 40px; margin-bottom: 12px; }
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--muted);
+  font-size: 12px;
+  border-top: 1px solid var(--border);
+}
+footer span { color: var(--gold); }
+
+/* BACK TO TOP */
+#topBtn {
+  position: fixed;
+  bottom: 24px; right: 20px;
+  width: 50px; height: 50px;
+  border-radius: 50%;
+  background: linear-gradient(135deg,var(--gold),var(--orange));
+  color: #000;
+  font-size: 22px;
+  font-weight: 900;
+  border: none;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 20px rgba(232,197,71,0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s, transform 0.2s;
+  z-index: 999;
+}
+#topBtn.show { opacity: 1; pointer-events: all; }
+#topBtn:hover { transform: translateY(-3px); }
+
+/* REVEAL */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.55s ease, transform 0.55s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* MOBILE */
+@media (max-width: 480px) {
+  .btn-start { padding: 16px 28px; font-size: 14px; }
+  .hero-stats { gap: 28px; }
+  nav { padding: 0 14px; gap: 8px; }
+  .nav-search { max-width: 160px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">CAP<span>CUT</span></div>
+  <div class="nav-search">
+    <span>&#128269;</span>
+    <input type="text" id="searchInput" placeholder="Buscar..." autocomplete="off">
+  </div>
+</nav>
+<div class="prog-wrap"><div id="prog"></div></div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-glow"></div>
+  <div class="badge"><div class="badge-dot"></div>Guia Profissional</div>
+  <h1 class="hero-title">
+    Aprenda a editar<br>
+    <span class="g">vídeos cinematográficos</span><br>
+    no CapCut
+  </h1>
+  <p class="hero-sub">Domine o estilo escuro e dramático de highlights com este guia completo passo a passo.</p>
+  <button class="btn-start" id="btnStart">Começar Agora &#8594;</button>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">8</div><div class="stat-label">Lições</div></div>
+    <div class="stat"><div class="stat-num">40+</div><div class="stat-label">Passos</div></div>
+    <div class="stat"><div class="stat-num">Pro</div><div class="stat-label">Nível</div></div>
+  </div>
+</section>
+
+<!-- MAIN -->
+<section id="main" style="display:none">
+  <p class="sec-eyebrow">Módulos de Aprendizado</p>
+  <h2 class="sec-title">Todas as <span>Lições</span></h2>
+
+  <div class="grid" id="grid">
+
+    <!-- 01 -->
+    <div class="card reveal" data-kw="preparar importar cortar formato estabilizar vídeo">
+      <button class="card-btn" id="btn0">
+        <span class="card-num">01</span>
+        <div class="card-icon">&#128193;</div>
+        <div class="card-info">
+          <div class="card-title">Preparação do Vídeo</div>
+          <div class="card-desc">Importar, cortar e configurar</div>
+        </div>
+        <span class="chevron">&#9660;</span>
+      </button>
+      <div class="card-body" id="body0">
+        <div class="card-inner">
+          <p class="intro-text">Antes de qualquer edição, o vídeo precisa estar preparado. Essa base garante um resultado profissional no final.</p>
+          <div class="steps">
+            <div class="step"><div class="step-n">1</div><div><div class="step-title">Abrir o CapCut e criar novo projeto</div><div class="step-text">Toque em <strong>Novo Projeto</strong>. Selecione o vídeo da galeria. Aguarde o carregamento completo.</div></div></div>
+            <div class="step"><div class="step-n">2</div><div><div class="step-title">Cortar partes desnecessárias</div><div class="step-text">Arraste a timeline até o ponto de corte. Toque em <strong>Dividir</strong>. Delete as partes indesejadas. Mantenha gols, dribles e jogadas.</div></div></div>
+            <div class="step"><div class="step-n">3</div><div><div class="step-title">Definir formato 16:9</div><div class="step-text">Toque em <strong>Formato</strong> na barra inferior. Selecione <strong>16:9</strong> para o visual cinematográfico correto.</div></div></div>
+            <div class="step"><div class="step-n">4</div><div><div class="step-title">Estabilizar a imagem</div><div class="step-text">Selecione o clipe. Role e toque em <strong>Estabilização</strong>. Ative e aguarde o processamento. Elimina tremidos da câmera.</div></div></div>
+          </div>
+          <div class="boxes">
+            <div class="box box-tip"><strong>&#128161; Dica Pro</strong>Use clipes de 3 a 8 segundos. Cortes rápidos deixam o vídeo mais dinâmico, como os highlights da Champions.</div>
+            <div class="box box-err"><strong>&#9888; Erro Comum</strong>Não usar estabilização em vídeos de celular. O tremido deixa o resultado amador mesmo com boa edição.</div>
+            <div class="box box-ok"><strong>&#9989; Resultado</strong>Vídeo limpo, com proporção correta e sem tremidos — pronto para os efeitos cinematográficos.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 02 -->
+    <div class="card reveal" data-kw="cinematografico efeito brilho contraste saturação nitidez filtro dramatico escuro vinheta">
+      <button class="card-btn" id="btn1">
+        <span class="card-num">02</span>
+        <div class="card-icon">&#127916;</div>
+        <div class="card-info">
+          <div class="card-title">Efeito Cinematográfico</div>
+          <div class="card-desc">Visual escuro e dramático igual ao vídeo</div>
+        </div>
+        <span class="chevron">&#9660;</span>
+      </button>
+      <div class="card-body" id="body1">
+        <div class="card-inner">
+          <p class="intro-text">Este é o coração do estilo. Esses ajustes transformam um vídeo comum em cinema. Siga os valores exatos.</p>
+          <div class="steps">
+            <div class="step"><div class="step-n">1</div><div><div class="step-title">Acessar Ajustar</div><div class="step-text">Selecione o clipe. Na barra inferior, encontre e toque em <strong>Ajustar</strong> para abrir os controles de imagem.</div></div></div>
+            <div class="step"><div class="step-n">2</div><div><div class="step-title">Aplicar os valores exatos</div><div class="step-text">Esses são os valores que reproduzem o visual cinematográfico escuro:</div></div></div>
+          </div>
+          <div class="vals">
+            <div class="val-tag"><span class="val-name">Brilho</span><span class="val-num">-25</span></div>
+            <div class="val-tag"><span class="val-name">Contraste</span><span class="val-num">+30</span></div>
+            <div class="val-tag"><span class="val-name">Saturação</span><span class="val-num">-20</span></div>
+            <div class="val-tag"><span class="val-name">Nitidez</span><span class="val-num">+20</span></div>
+            <div class="val-tag"><span class="val-name">Sombras</span><span class="val-num">-15</span></div>
+            <div class="val-tag"><span class="val-name">Realces</span><span class="val-num">-10</span></div>
+          </div>
+          <div class="steps">
+            <div class="step"><div class="step-n">3</div><div><div class="step-title">Adicionar filtro dramático</div><div class="step-text">Vá em <strong>Filtros</strong>. Categoria <strong>Cinema</strong> ou <strong>Retrô</strong>. Filtros recomendados: Escuro, Movie B, Cine ou Metropolis. Intensidade: <strong>50–70%</strong>.</div></div></div>
+            <div class="step"><div class="step-n">4</div><div><div class="step-title">Adicionar vinheta (bordas escuras)</div><div class="step-text">Em <strong>Ajustar</strong>, role até <strong>Vinheta</strong>. Aumente para <strong>+40 a +60</strong>. Cria as bordas escuras típicas de filmes.</div></div></div>
+          </div>
+          <div class="boxes">
+            <div class="box box-tip"><strong>&#128161; Dica Pro</strong>Aplique num clipe primeiro. Se ficar bom, use Copiar Estilo e cole nos demais clipes.</div>
+            <div class="box box-err"><strong>&#9888; Erro Comum</strong>Filtro acima de 70%. O visual fica artificial. No cinema, menos é mais.</div>
+            <div class="box box-ok"><strong>&#9989; Resultado</strong>Visual escuro, alto contraste, cores frias e bordas escuras — igual a um documentário de futebol profissional.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 03 -->
+    <div class="card reveal" data-kw="tela arredondada mascara retangulo borda escura visor">
+      <button class="card-btn" id="btn2">
+        <span class="card-num">03</span>
+        <div class="card-icon">&#11035;</div>
+        <div class="card-info">
+          <div class="card-title">Tela com Bordas Arredondadas</div>
+          <div class="card-desc">Estilo visor cinematográfico</div>
+        </div>
+        <span class="chevron">&#9660;</span>
+      </button>
+      <div class="card-body" id="body2">
+        <div class="card-inner">
+          <p class="intro-text">Esse efeito dá a sensação de "tela dentro da tela", como um monitor profissional. Um detalhe que eleva muito o nível visual.</p>
+          <div class="steps">
+            <div class="step"><div class="step-n">1</div><div><div class="step-title">Selecionar o clipe</div><div class="step-text">Toque no clipe principal na linha do tempo para selecioná-lo.</div></div></div>
+            <div class="step"><div class="step-n">2</div><div><div class="step-title">Acessar Máscara</div><div class="step-text">Na barra inferior de opções do clipe, role para encontrar <strong>Máscara</strong>. Toque nela.</div></div></div>
+            <div class="step"><div class="step-n">3</div><div><div class="step-title">Escolher Retângulo</div><div class="step-text">Selecione a forma <strong>Retângulo</strong>. Use os pontos de ajuste para redimensionar. Deixe uma margem pequena em todos os lados.</div></div></div>
+            <div class="step"><div class="step-n">4</div><div><div class="step-title">Aumentar o arredondamento</div><div class="step-text">Arraste o controle de <strong>Arredondamento</strong> para a direita. Valor recomendado: <strong>20 a 35</strong>.</div></div></div>
+            <div class="step"><div class="step-n">5</div><div><div class="step-title">Fundo preto e suavidade</div><div class="step-text">Suavidade das bordas: <strong>5–15</strong>. Em <strong>Tela > Cor de Fundo</strong>, selecione preto puro <strong>#000000</strong>.</div></div></div>
+          </div>
+          <div class="boxes">
+            <div class="box box-tip"><strong>&#128161; Dica Pro</strong>Fundo preto puro é sempre mais elegante. Evite gradientes — eles distraem do vídeo principal.</div>
+            <div class="box box-err"><strong>&#9888; Erro Comum</strong>Arredondamento acima de 60. Fica parecendo botão de app e não visor cinematográfico.</div>
+            <div class="box box-ok"><strong>&#9989; Resultado</strong>Vídeo com aparência de "janela arredondada" sobre fundo preto — estilo idêntico ao vídeo de referência.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 04 -->
+    <div class="card reveal" data-kw="texto legenda fonte branca centralizar sombra fade animação">
+      <button class="card-btn" id="btn3">
+        <span class="c
